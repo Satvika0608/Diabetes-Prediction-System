@@ -13,14 +13,7 @@ A lightweight Flask web application that uses a pre-trained machine learning mod
 - [Features](#features)
 - [Requirements](#requirements)
 - [Installation](#installation)
-- [Usage](#usage)
-- [API Endpoint](#api-endpoint)
-- [Input Fields](#input-fields)
-- [Model](#model)
-- [Project Structure](#project-structure)
-- [Extending the Project](#extending-the-project)
-- [Troubleshooting](#troubleshooting)
-- [License & Credits](#license--credits)
+
 
 ---
 

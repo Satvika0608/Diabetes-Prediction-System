@@ -1,0 +1,497 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Prediction System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c7be5;
+            --secondary: #00d97e;
+            --danger: #e63757;
+            --light: #f9fbfd;
+            --dark: #283e59;
+            --gray: #95aac9;
+            --border: #e3ebf6;
+            --shadow: rgba(46, 63, 99, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px var(--shadow);
+            overflow: hidden;
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+        }
+        
+        .form-card {
+            padding: 40px;
+        }
+        
+        .result-card {
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-title i {
+            font-size: 1.8rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .input-container {
+            position: relative;
+        }
+        
+        input {
+            width: 100%;
+            padding: 14px 20px 14px 50px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: var(--light);
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(44, 123, 229, 0.1);
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 1.2rem;
+        }
+        
+        .input-unit {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .btn {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(44, 123, 229, 0.3);
+            margin-top: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(44, 123, 229, 0.4);
+        }
+        
+        .result-display {
+            display: none;
+            width: 100%;
+        }
+        
+        .result-icon {
+            font-size: 5rem;
+            margin-bottom: 25px;
+        }
+        
+        .positive {
+            color: var(--danger);
+        }
+        
+        .negative {
+            color: var(--secondary);
+        }
+        
+        .result-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .confidence {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: var(--gray);
+        }
+        
+        .probability-container {
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .probability-bar {
+            height: 12px;
+            border-radius: 6px;
+            background: var(--border);
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .probability-fill {
+            height: 100%;
+            border-radius: 6px;
+            background: linear-gradient(90deg, var(--secondary), var(--primary));
+            transition: width 1.5s ease-out;
+        }
+        
+        .probability-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .loading-spinner {
+            border: 5px solid var(--border);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .error {
+            color: var(--danger);
+            background: rgba(230, 55, 87, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .card-container {
+                flex-direction: column;
+            }
+            
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-heartbeat"></i> GlucoSense</h1>
+            <p>Early detection for better health outcomes. Enter your health metrics below to assess your risk of diabetes.</p>
+        </header>
+        
+        <div class="card-container">
+            <div class="card form-card">
+                <h2 class="card-title"><i class="fas fa-file-medical"></i> Health Assessment</h2>
+                
+                <form id="prediction-form">
+                    <div class="form-group">
+                        <label for="pregnancies">Pregnancies</label>
+                        <div class="input-container">
+                            <i class="fas fa-female input-icon"></i>
+                            <input type="number" id="pregnancies" name="pregnancies" min="0" max="20" step="1" placeholder="Number of pregnancies" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="glucose">Glucose Level</label>
+                        <div class="input-container">
+                            <i class="fas fa-tint input-icon"></i>
+                            <input type="number" id="glucose" name="glucose" min="0" max="300" step="1" placeholder="Plasma glucose concentration" required>
+                            <span class="input-unit">mg/dL</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="blood_pressure">Blood Pressure</label>
+                        <div class="input-container">
+                            <i class="fas fa-heartbeat input-icon"></i>
+                            <input type="number" id="blood_pressure" name="blood_pressure" min="0" max="150" step="1" placeholder="Diastolic blood pressure" required>
+                            <span class="input-unit">mmHg</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="skin_thickness">Skin Thickness</label>
+                        <div class="input-container">
+                            <i class="fas fa-ruler-combined input-icon"></i>
+                            <input type="number" id="skin_thickness" name="skin_thickness" min="0" max="100" step="1" placeholder="Triceps skin fold thickness" required>
+                            <span class="input-unit">mm</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="insulin">Insulin Level</label>
+                        <div class="input-container">
+                            <i class="fas fa-syringe input-icon"></i>
+                            <input type="number" id="insulin" name="insulin" min="0" max="900" step="1" placeholder="2-Hour serum insulin" required>
+                            <span class="input-unit">μU/mL</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bmi">Body Mass Index (BMI)</label>
+                        <div class="input-container">
+                            <i class="fas fa-weight input-icon"></i>
+                            <input type="number" id="bmi" name="bmi" min="0" max="70" step="0.1" placeholder="Body mass index" required>
+                            <span class="input-unit">kg/m²</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="pedigree">Diabetes Pedigree Function</label>
+                        <div class="input-container">
+                            <i class="fas fa-dna input-icon"></i>
+                            <input type="number" id="pedigree" name="pedigree" min="0" max="3" step="0.01" placeholder="Diabetes pedigree function" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <div class="input-container">
+                            <i class="fas fa-birthday-cake input-icon"></i>
+                            <input type="number" id="age" name="age" min="0" max="120" step="1" placeholder="Age in years" required>
+                            <span class="input-unit">years</span>
+                        </div>
+                    </div>
+                    
+                    <div class="error" id="error-message"></div>
+                    
+                    <button type="submit" class="btn">
+                        <i class="fas fa-calculator"></i> Predict Diabetes Risk
+                    </button>
+                </form>
+            </div>
+            
+            <div class="card result-card">
+                <h2 class="card-title"><i class="fas fa-chart-line"></i> Prediction Result</h2>
+                
+                <div class="loading" id="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Analyzing your health data...</p>
+                </div>
+                
+                <div class="result-display" id="result-display">
+                    <div class="result-icon">
+                        <i class="fas fa-check-circle negative" id="result-icon-negative"></i>
+                        <i class="fas fa-exclamation-circle positive" id="result-icon-positive"></i>
+                    </div>
+                    
+                    <h3 class="result-title" id="result-title">Low Risk</h3>
+                    <p class="confidence" id="confidence">Confidence: 92.5%</p>
+                    
+                    <div class="probability-container">
+                        <div class="probability-bar">
+                            <div class="probability-fill" id="probability-fill" style="width: 50%;"></div>
+                        </div>
+                        <div class="probability-labels">
+                            <span>Negative</span>
+                            <span>Positive</span>
+                        </div>
+                    </div>
+                    
+                    <div class="probability-info" id="probability-info">
+                        <p>Probability of negative result: <span id="prob-negative">75.0%</span></p>
+                        <p>Probability of positive result: <span id="prob-positive">25.0%</span></p>
+                    </div>
+                </div>
+                
+                <div class="result-placeholder" id="result-placeholder">
+                    <i class="fas fa-stethoscope" style="font-size: 5rem; color: var(--gray); margin-bottom: 25px;"></i>
+                    <p>Submit your health information to get your diabetes risk assessment.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 Diabetes Prediction System | This tool is for informational purposes only and not a substitute for professional medical advice.</p>
+        </footer>
+    </div>
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#prediction-form').on('submit', function(e) {
+                e.preventDefault();
+                
+                // Hide previous results and errors
+                $('#result-placeholder').hide();
+                $('#result-display').hide();
+                $('#error-message').hide();
+                $('#loading').show();
+                
+                // Get form data
+                const formData = $(this).serialize();
+                
+                // Send AJAX request
+                $.ajax({
+                    type: 'POST',
+                    url: '/predict',
+                    data: formData,
+                    success: function(response) {
+                        $('#loading').hide();
+                        
+                        if (response.error) {
+                            $('#error-message').text('Error: ' + response.error).show();
+                            return;
+                        }
+                        
+                        // Update result display
+                        const isPositive = response.prediction === "Positive";
+                        
+                        // Set icons and colors
+                        if (isPositive) {
+                            $('#result-icon-negative').hide();
+                            $('#result-icon-positive').show();
+                            $('#result-title').text('High Risk').removeClass('negative').addClass('positive');
+                        } else {
+                            $('#result-icon-positive').hide();
+                            $('#result-icon-negative').show();
+                            $('#result-title').text('Low Risk').removeClass('positive').addClass('negative');
+                        }
+                        
+                        // Update confidence
+                        $('#confidence').text('Confidence: ' + response.confidence + '%');
+                        
+                        // Update probabilities
+                        $('#prob-negative').text(response.probability_negative + '%');
+                        $('#prob-positive').text(response.probability_positive + '%');
+                        
+                        // Update probability bar
+                        const positiveWidth = response.probability_positive;
+                        $('#probability-fill').css('width', positiveWidth + '%');
+                        
+                        // Show result
+                        $('#result-display').show();
+                    },
+                    error: function(xhr) {
+                        $('#loading').hide();
+                        let errorMsg = 'An error occurred. Please try again.';
+                        if (xhr.responseJSON && xhr.responseJSON.error) {
+                            errorMsg = 'Error: ' + xhr.responseJSON.error;
+                        }
+                        $('#error-message').text(errorMsg).show();
+                    }
+                });
+            });
+            
+            // Set initial state
+            $('#result-icon-positive').hide();
+            $('#result-icon-negative').hide();
+            $('#result-display').hide();
+            $('#loading').hide();
+        });
+    </script>
+</body>
+</html>
